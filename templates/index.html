@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AstraAI - a prompt engineering powered assistant for questions, summaries, and creative writing.">
+  <meta name="theme-color" content="#080b1d">
+  <title>AstraAI | Prompt Engineering Powered Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="blob blob-one" aria-hidden="true"></div>
+  <div class="blob blob-two" aria-hidden="true"></div>
+  <div class="blob blob-three" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="history-panel glass-panel" id="historyPanel" aria-label="Prompt history">
+      <div class="history-header">
+        <div>
+          <p class="eyebrow">Your workspace</p>
+          <h2>Prompt history</h2>
+        </div>
+        <button class="icon-button mobile-only" id="closeHistory" aria-label="Close history">&times;</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">
+          <span class="empty-orbit">✦</span>
+          <p>Your recent prompts will appear here.</p>
+        </div>
+      </div>
+      <div class="shortcut-card">
+        <span class="shortcut-icon">⌘</span>
+        <div>
+          <strong>Quick generate</strong>
+          <p><kbd>Ctrl</kbd> + <kbd>Enter</kbd></p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <nav class="topbar" aria-label="Main navigation">
+        <button class="icon-button history-toggle" id="openHistory" aria-label="Open prompt history">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="brand" href="/" aria-label="AstraAI home">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="core"></span>
+            <span class="orbit orbit-a"></span>
+            <span class="orbit orbit-b"></span>
+          </span>
+          <span class="brand-name">Astra<span>AI</span></span>
+        </a>
+        <div class="status-pill"><span></span> System ready</div>
+      </nav>
+
+      <header class="hero">
+        <div class="hero-badge"><span>✦</span> Three minds. One interface.</div>
+        <h1>Ideas, refined by<br><span class="gradient-text">intelligent prompts.</span></h1>
+        <p>Ask, summarize, or create with an assistant that adapts its prompt-engineering strategy to every task.</p>
+      </header>
+
+      <section class="workspace glass-panel" aria-label="AI assistant workspace">
+        <div class="mode-selector" role="tablist" aria-label="Assistant mode">
+          <button class="mode-card active" data-mode="question" role="tab" aria-selected="true">
+            <span class="mode-icon question-icon">?</span>
+            <span><strong>Ask</strong><small>Clear, informed answers</small></span>
+          </button>
+          <button class="mode-card" data-mode="summary" role="tab" aria-selected="false">
+            <span class="mode-icon summary-icon">≡</span>
+            <span><strong>Summarize</strong><small>Meaning, made concise</small></span>
+          </button>
+          <button class="mode-card" data-mode="creative" role="tab" aria-selected="false">
+            <span class="mode-icon creative-icon">✦</span>
+            <span><strong>Create</strong><small>Original content, fast</small></span>
+          </button>
+        </div>
+
+        <div class="options-row">
+          <label class="option-group hidden" id="summaryOptions">
+            <span>Summary style</span>
+            <select id="summaryStyle">
+              <option value="short">Short summary</option>
+              <option value="bullets">Bullet key points</option>
+              <option value="eli5">Explain like I'm five</option>
+            </select>
+          </label>
+          <label class="option-group hidden" id="creativeOptions">
+            <span>Content format</span>
+            <select id="creativeType">
+              <option value="story">Story</option>
+              <option value="poem">Poem</option>
+              <option value="essay">Essay</option>
+              <option value="caption">Social caption</option>
+              <option value="blog">Blog introduction</option>
+            </select>
+          </label>
+        </div>
+
+        <form id="promptForm">
+          <div class="prompt-box">
+            <label for="promptInput" id="promptLabel">What would you like to understand?</label>
+            <textarea id="promptInput" maxlength="12000" placeholder="Ask a question about science, technology, history, or any topic..." required></textarea>
+            <div class="prompt-footer">
+              <span class="character-count"><span id="characterCount">0</span> / 12,000</span>
+              <div class="prompt-actions">
+                <button type="button" class="clear-button" id="clearChat">Clear</button>
+                <button type="submit" class="generate-button" id="generateButton">
+                  <span class="button-label">Generate</span>
+                  <span class="button-arrow">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+
+        <section class="response-section hidden" id="responseSection" aria-live="polite">
+          <div class="response-topline">
+            <div class="assistant-identity">
+              <span class="mini-mark">✦</span>
+              <div><strong>AstraAI</strong><small id="responseMeta">Engineered response</small></div>
+            </div>
+            <button class="copy-button" id="copyButton" type="button" aria-label="Copy response">
+              <span>□</span> Copy
+            </button>
+          </div>
+          <div class="loading-state hidden" id="loadingState">
+            <div class="thinking-orb"><span></span><span></span><span></span></div>
+            <div class="shimmer-lines"><i></i><i></i><i></i></div>
+          </div>
+          <div class="response-content" id="responseContent"></div>
+          <div class="feedback-row hidden" id="feedbackRow">
+            <span>Was this response helpful?</span>
+            <div>
+              <button type="button" class="feedback-button" data-feedback="helpful">👍 <span>Helpful</span></button>
+              <button type="button" class="feedback-button" data-feedback="not_helpful">👎 <span>Not helpful</span></button>
+            </div>
+            <small id="feedbackMessage"></small>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <p>Built to demonstrate thoughtful prompt engineering.</p>
+        <span>AstraAI · College Major Project</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="overlay" id="overlay"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

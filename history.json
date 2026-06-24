@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1782323687920",
+    "timestamp": "2026-06-24T17:54:47+00:00",
+    "prompt": "Write a short futuristic story about AI in 2050",
+    "mode": "creative",
+    "prompt_style": "Professional writer"
+  },
+  {
+    "id": "1782323654274",
+    "timestamp": "2026-06-24T17:54:14+00:00",
+    "prompt": "A computer is a programmable electronic device that stores, retrieves, and processes data. It operates through the interaction of hardware (the physical components) and software (the instructions) to transform raw information into meaningful results, making it the backbone of modern technology.How Computers WorkEvery computer relies on four foundational stages of data handling:Input: The device receives raw data or user instructions through peripherals like a keyboard, mouse, or microphone.Processing: The Central Processing Unit (CPU)—often called the \"brain\" of the computer—executes the instructions and performs calculations on the data.Output: The processed information is presented to the user through displays, speakers, or printers.Storage: The data is saved either temporarily in the computer's memory or permanently on hard drives for future use.",
+    "mode": "summary",
+    "prompt_style": "Concise summary"
+  },
+  {
+    "id": "1782323525657",
+    "timestamp": "2026-06-24T17:52:05+00:00",
+    "prompt": "what is machine learning?",
+    "mode": "question",
+    "prompt_style": "Formal educational assistant"
+  }
+]
